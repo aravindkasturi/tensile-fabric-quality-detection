@@ -26,6 +26,33 @@ try:
 except FileNotFoundError as error:
     st.error(f"Required file not found: {error}")
     st.stop()
+    # Keep only the five selected samples
+sample_names = {
+    "Test100": "PCL",
+    "Test097": "1% HA",
+    "Test093": "5% HA",
+    "Test094": "1% ZnO",
+    "Test095": "2% ZnO"
+}
+
+sample_order = [
+    "PCL",
+    "1% HA",
+    "5% HA",
+    "1% ZnO",
+    "2% ZnO"
+]
+
+data = data[data["Sample"].isin(sample_names)].copy()
+data["Sample"] = data["Sample"].map(sample_names)
+
+data["Sample"] = pd.Categorical(
+    data["Sample"],
+    categories=sample_order,
+    ordered=True
+)
+
+data = data.sort_values("Sample")
 
 # Page heading
 st.title("📊 Dataset Explorer")
